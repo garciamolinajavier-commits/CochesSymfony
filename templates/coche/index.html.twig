@@ -29,8 +29,10 @@
                 <td>{{ coche.color }}</td>
                 <td>{{ coche.disponible ? 'Yes' : 'No' }}</td>
                 <td>
-                    <a href="{{ path('app_coche_show', {'id': coche.id}) }}">show</a>
-                    <a href="{{ path('app_coche_edit', {'id': coche.id}) }}">edit</a>
+                    {% if is_granted('ROLE_TRABAJADOR') %}
+                        <a href="{{ path('app_coche_show', {'id': coche.id}) }}">Ver</a>
+                        <a href="{{ path('app_coche_edit', {'id': coche.id}) }}">Editar</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
@@ -41,5 +43,7 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_coche_new') }}">Create new</a>
+    {% if is_granted('ROLE_TRABAJADOR') %}
+        <a href="{{ path('app_coche_new') }}">Crear coche</a>
+    {% endif %}
 {% endblock %}

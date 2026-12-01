@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <h1>Estadísticas</h1>
+
+    <p>Total compras: {{ totalCompras }}</p>
+    <p>Total ventas: {{ totalVentas }}</p>
+    <p>Coches disponibles: {{ cochesDisponibles }}</p>
+
+    <a href="{{ path('app_coche_index') }}">Volver</a>
+
+{% endblock %}

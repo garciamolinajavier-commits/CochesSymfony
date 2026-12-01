@@ -30,6 +30,8 @@ final class VentaController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $ventum->getCoche()->setDisponible(false);
+
             $entityManager->persist($ventum);
             $entityManager->flush();
 

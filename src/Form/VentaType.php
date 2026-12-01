@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Coche;
 use App\Entity\Venta;
+use App\Repository\CocheRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -19,7 +20,12 @@ class VentaType extends AbstractType
             ->add('fechaVenta')
             ->add('coche', EntityType::class, [
                 'class' => Coche::class,
-                'choice_label' => 'id',
+                'choice_label' => 'matricula',
+                'query_builder' => function (CocheRepository $repository) {
+                    return $repository->createQueryBuilder('c')
+                        ->where('c.disponible = :disponible')
+                        ->setParameter('disponible', true);
+                },
             ])
         ;
     }

@@ -30,6 +30,8 @@ final class CompraController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $compra->getCoche()->setDisponible(true);
+
             $entityManager->persist($compra);
             $entityManager->flush();
 

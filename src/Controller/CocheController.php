@@ -14,11 +14,19 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/coche')]
 final class CocheController extends AbstractController
 {
-    #[Route(name: 'app_coche_index', methods: ['GET'])]
+    #[Route('', name: 'app_coche_index', methods: ['GET'])]
     public function index(CocheRepository $cocheRepository): Response
     {
+        if ($this->isGranted('ROLE_TRABAJADOR')) {
+            $coches = $cocheRepository->findAll();
+        } else {
+            $coches = $cocheRepository->findBy([
+                'disponible' => true
+            ]);
+        }
+
         return $this->render('coche/index.html.twig', [
-            'coches' => $cocheRepository->findAll(),
+            'coches' => $coches,
         ]);
     }
 
