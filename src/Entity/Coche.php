@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\CocheRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -31,6 +33,24 @@ class Coche
 
     #[ORM\Column]
     private ?bool $disponible = null;
+
+    /**
+     * @var Collection<int, Compra>
+     */
+    #[ORM\OneToMany(targetEntity: Compra::class, mappedBy: 'coche')]
+    private Collection $compras;
+
+    /**
+     * @var Collection<int, Venta>
+     */
+    #[ORM\OneToMany(targetEntity: Venta::class, mappedBy: 'coche')]
+    private Collection $ventas;
+
+    public function __construct()
+    {
+        $this->compras = new ArrayCollection();
+        $this->ventas = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -108,4 +128,68 @@ class Coche
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Compra>
+     */
+    public function getCompras(): Collection
+    {
+        return $this->compras;
+    }
+
+    public function addCompra(Compra $compra): static
+    {
+        if (!$this->compras->contains($compra)) {
+            $this->compras->add($compra);
+            $compra->setCoche($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCompra(Compra $compra): static
+    {
+        if ($this->compras->removeElement($compra)) {
+            // set the owning side to null (unless already changed)
+            if ($compra->getCoche() === $this) {
+                $compra->setCoche(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Venta>
+     */
+    public function getVentas(): Collection
+    {
+        return $this->ventas;
+    }
+
+    public function addVenta(Venta $venta): static
+    {
+        if (!$this->ventas->contains($venta)) {
+            $this->ventas->add($venta);
+            $venta->setCoche($this);
+        }
+
+        return $this;
+    }
+
+    public function removeVenta(Venta $venta): static
+    {
+        if ($this->ventas->removeElement($venta)) {
+            // set the owning side to null (unless already changed)
+            if ($venta->getCoche() === $this) {
+                $venta->setCoche(null);
+            }
+        }
+
+        return $this;
+    }
+    public function __toString(): string
+{
+    return $this->matricula ?? '';
+}
 }

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Venta{% endblock %}
+
+{% block body %}
+    <h1>Venta</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ ventum.id }}</td>
+            </tr>
+            <tr>
+                <th>Precio</th>
+                <td>{{ ventum.precio }}</td>
+            </tr>
+            <tr>
+                <th>Comprador</th>
+                <td>{{ ventum.comprador }}</td>
+            </tr>
+            <tr>
+                <th>FechaVenta</th>
+                <td>{{ ventum.fechaVenta ? ventum.fechaVenta|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_venta_index') }}">back to list</a>
+
+    <a href="{{ path('app_venta_edit', {'id': ventum.id}) }}">edit</a>
+
+    {{ include('venta/_delete_form.html.twig') }}
+{% endblock %}

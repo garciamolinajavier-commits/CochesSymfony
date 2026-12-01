@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Coche{% endblock %}
+
+{% block body %}
+    <h1>Coche</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ coche.id }}</td>
+            </tr>
+            <tr>
+                <th>Matricula</th>
+                <td>{{ coche.matricula }}</td>
+            </tr>
+            <tr>
+                <th>Itv</th>
+                <td>{{ coche.itv ? coche.itv|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Anios</th>
+                <td>{{ coche.anios }}</td>
+            </tr>
+            <tr>
+                <th>FechaCompra</th>
+                <td>{{ coche.fechaCompra ? coche.fechaCompra|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Color</th>
+                <td>{{ coche.color }}</td>
+            </tr>
+            <tr>
+                <th>Disponible</th>
+                <td>{{ coche.disponible ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_coche_index') }}">back to list</a>
+
+    <a href="{{ path('app_coche_edit', {'id': coche.id}) }}">edit</a>
+
+    {{ include('coche/_delete_form.html.twig') }}
+{% endblock %}
